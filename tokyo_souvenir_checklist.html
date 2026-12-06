@@ -95,15 +95,15 @@ body.move-mode{cursor:crosshair}
 <script>
 const initial = [
  {id:uid(),name:"1일차 · 12/11 금요일",place:"유니클로 아사쿠사점 → 돈키호테 아사쿠사점 (면세 5,000엔↑ · 여권)",items:["잠옷 세트 (유니클로)","치이카와 UT (유니클로)","동전파스","샤론파스","생리대","후리가케","일본 카레","컵라면","미니 푸딩","말린 가리비","아네스트 그대로 먹는 김컵","메타실","엉덩이비누","란도린 섬유탈취제","가루 폼클렌저","일본 홈런볼 비슷한 과자","기타 돈키호테 한정 과자"]},
- {id:uid(),name:"2일차 · 12/12 토요일",place:"메이지 신궁 → 오모테산도 → 덴노즈",items:["린도르 초콜릿 (Lindt)","일본 한정 초콜릿 (Lindt)","붓·종이 (PIGMENT TOKYO · 마음에 들면)"]},
- {id:uid(),name:"3일차 · 12/13 일요일",place:"도요스 → 도미가야 → 시부야",items:["맞춤 입욕제 (토지 라보라토리)","포켓몬·닌텐도 굿즈 (파르코 6층 · 작은 것만)","가챠 (#C-pla · 100엔 동전)"]},
+ {id:uid(),name:"2일차 · 12/12 토요일",place:"도요스 → 도미가야 → 시부야",items:["맞춤 입욕제 (토지 라보라토리)","포켓몬·닌텐도 굿즈 (파르코 6층 · 작은 것만)","가챠 (#C-pla · 100엔 동전)"]},
+ {id:uid(),name:"3일차 · 12/13 일요일",place:"메이지 신궁 → 오모테산도 → 덴노즈",items:["린도르 초콜릿 (Lindt)","일본 한정 초콜릿 (Lindt)","붓·종이 (PIGMENT TOKYO · 마음에 들면)"]},
  {id:uid(),name:"4일차 · 12/14 월요일",place:"긴자 → 도쿄역 → 아메요코 → 나리타공항",items:["일본 문구류 (이토야)","펜 (이토야)","노트 (이토야)","치이카와 초코사푸 (캐릭터 스트리트)","치이카와 동전지갑 (치이카와랜드)","도쿄역 한정 과자 · 선물용 디저트","오쿠치 레몬 (나리타공항)","빠뜨린 기념품 (아메요코 · 공항)"]}
 ];
 initial.forEach(d=>d.items=d.items.map(name=>({name,checked:false})));
 function uid(){return Math.random().toString(36).slice(2,10)}
 let data;
-try{data=JSON.parse(localStorage.getItem("tokyoSouvenirChecklist.v4"))||initial}catch(e){data=initial}
-function save(){try{localStorage.setItem("tokyoSouvenirChecklist.v4",JSON.stringify(data))}catch(e){toast("이 브라우저에서는 저장되지 않아요.")}render()}
+try{data=JSON.parse(localStorage.getItem("tokyoSouvenirChecklist.v5"))||initial}catch(e){data=initial}
+function save(){try{localStorage.setItem("tokyoSouvenirChecklist.v5",JSON.stringify(data))}catch(e){toast("이 브라우저에서는 저장되지 않아요.")}render()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1500)}
 function render(){
