@@ -27,13 +27,24 @@ main{max-width:720px;margin:0 auto}
 .ph .ms{font-size:48px}
 .name{padding:10px 12px 12px;font-size:14px;line-height:1.35;font-weight:500;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .name small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
-.check{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;background:#ffffffe6;display:grid;place-items:center;color:var(--muted);box-shadow:var(--e1)}
-.card.done .check{background:var(--ok);color:#fff}
+.check{position:absolute;top:4px;left:4px;width:40px;height:40px;border:0;padding:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.check .ms{width:28px;height:28px;border-radius:50%;background:#ffffffe6;display:grid;place-items:center;font-size:20px;color:var(--muted);box-shadow:var(--e1)}
+.card.done .check .ms{background:var(--ok);color:#fff}
 .card.done .check .ms{font-variation-settings:"FILL" 1}
 .card.done .thumb,.card.done .ph{opacity:.45;filter:grayscale(.6)}
 .card.done .name{color:var(--muted);text-decoration:line-through}
 .more{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--on)}
 .more span{background:#ffffffe6;border-radius:50%;padding:4px;font-size:20px;box-shadow:var(--e1)}
+#view{padding:0;overflow:hidden;width:min(94vw,480px)}
+#view img,#view .ph{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block}
+#view .info{padding:16px 24px 8px}
+#view .ko{font-size:20px;font-weight:500;margin:0;overflow-wrap:anywhere}
+#view .ko small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+#view dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:15px}
+#view dt{color:var(--muted);font-size:12px;padding-top:3px}
+#view dd{margin:0;overflow-wrap:anywhere}
+#view dd[lang=ja]{font-size:20px;font-weight:500}
+#view .actions{padding:0 16px 16px}
 .fab{position:fixed;right:16px;bottom:16px;z-index:6;height:56px;padding:0 20px 0 16px;border:0;border-radius:16px;background:var(--primary-c);color:var(--on-primary-c);font:500 14px/1 inherit;font-family:inherit;display:flex;align-items:center;gap:10px;box-shadow:var(--e3);cursor:pointer}
 dialog{border:0;border-radius:28px;padding:24px;width:min(92vw,400px);box-shadow:var(--e3);background:var(--surface);color:var(--on)}
 dialog::backdrop{background:#0006}
@@ -72,6 +83,8 @@ footer a{color:inherit}
   <form method="dialog" id="form">
     <h2 id="dlgTitle">기념품 추가</h2>
     <label class="field"><span>이름</span><input name="name" required autocomplete="off" placeholder="예: 녹차 킷캣"></label>
+    <label class="field"><span>영문 이름 (선택)</span><input name="en" autocomplete="off" placeholder="예: Matcha KitKat"></label>
+    <label class="field"><span>일본어 이름 (선택)</span><input name="ja" lang="ja" autocomplete="off" placeholder="예: キットカット 抹茶"></label>
     <label class="pick" id="pick">
       <div id="pickEmpty"><span class="ms">add_a_photo</span>사진 선택 또는 촬영</div>
       <input type="file" name="photo" accept="image/*" hidden>
@@ -83,12 +96,26 @@ footer a{color:inherit}
     </div>
   </form>
 </dialog>
+<dialog id="view">
+  <div id="viewImg"></div>
+  <div class="info">
+    <p class="ko" id="viewKo"></p>
+    <dl><dt>EN</dt><dd id="viewEn" lang="en"></dd><dt>日本語</dt><dd id="viewJa" lang="ja"></dd></dl>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn danger" id="viewEdit" style="color:var(--primary)">수정</button>
+    <button type="button" class="btn" id="viewClose">닫기</button>
+    <button type="button" class="btn filled" id="viewCheck"></button>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 const KEY="tokyoSouvenirChecklist.v11", OLD="tokyoSouvenirChecklist.v10";
 // Shipped thumbnails, matched by item name so old saved lists pick them up too.
 const IMG={"실바니안 가챠, 미니 만화책 가챠":"sylvanian","동전파스":"coinpas","샤론파스":"salonpas","로리에 생리대":"laurier","치이카와 후리가케":"chiikawafurikake","일본 카레":"curry","컵라면":"cupramen","미니 푸칭 푸딩 (커스터드·쇼콜라·녹차)":"pudding","말린 가리비":"scallop","아네스트 그대로 먹는 김컵":"noricup","문구코너 메탈 펜슬":"metasil","엉덩이비누":"peachsoap","란도린 섬유탈취제":"laundrin","초코슈 (홈런볼 · 세븐일레븐)":"choux","조네즈 JONET 간장계란밥 소스, 명란계란밥 소스":"jonet","오쿠치 레몬 (가글)":"lemon","치이카와 초코사푸":"chiikawasap","Meltykiss (초콜렛)":"meltykiss","아식스 270, 230":"asics"};
+// [English, 日本語] names to show shop staff, keyed by the Korean name.
+const NAMES={"실바니안 가챠, 미니 만화책 가챠":["Sylvanian Families gacha, mini manga gacha","シルバニアファミリー ガチャ、ミニコミック ガチャ"],"동전파스":["Roihi-Tsuboko coin patches","ロイヒつぼ膏"],"샤론파스":["Salonpas pain relief patches","サロンパス"],"로리에 생리대":["Laurier sanitary pads","ロリエ ナプキン"],"치이카와 후리가케":["Chiikawa furikake (rice seasoning)","ちいかわ ふりかけ"],"일본 카레":["Japanese curry roux (Vermont Curry)","カレールー（バーモントカレー）"],"컵라면":["Cup Noodle","カップヌードル"],"미니 푸칭 푸딩 (커스터드·쇼콜라·녹차)":["Mini Pucchin Pudding (custard, chocolat, matcha)","ちょこっとプッチンプリン（カスタード・ショコラ・抹茶）"],"말린 가리비":["Dried scallops","干し貝柱（ほたて）"],"아네스트 그대로 먹는 김컵":["Edible nori cups","そのまま食べられるのりカップ"],"문구코너 메탈 펜슬":["Metacil metal pencil","メタシル（メタルペンシル）"],"엉덩이비누":["Pelican hip care soap","恋するおしり ヒップケアソープ"],"란도린 섬유탈취제":["Laundrin fabric mist","ランドリン ファブリックミスト"],"초코슈 (홈런볼 · 세븐일레븐)":["Choco choux puffs (7-Eleven)","チョコシュー（セブン-イレブン）"],"조네즈 JONET 간장계란밥 소스, 명란계란밥 소스":["Jonetsu egg-rice soy sauce, mentaiko egg-rice sauce","情熱価格 たまごかけごはん醤油・明太子たまごかけごはんのたれ"],"오쿠치 레몬 (가글)":["Okuchi Lemon mouthwash","おくちレモン"],"치이카와 초코사푸":["Chiikawa Choco Sap","ちいかわ チョコサプ"],"Meltykiss (초콜렛)":["Meiji Meltykiss chocolate","メルティーキッス"],"아식스 270, 230":["ASICS sneakers (270 mm, 230 mm)","アシックス スニーカー（27.0cm・23.0cm）"]};
 const uid=()=>Math.random().toString(36).slice(2,10);
 const withImg=it=>({id:it.id||uid(),name:it.name,checked:!!it.checked,photo:it.photo||"",img:it.img||(IMG[it.name]?`images/${IMG[it.name]}.webp`:"")});
 function load(){
@@ -112,18 +139,35 @@ function render(){
   document.getElementById("progressBar").style.width=(n?done/n*100:0)+"%";
   document.getElementById("grid").innerHTML=data.map((it,i)=>{
     const m=it.name.match(/^(.*?)\s*\((.+)\)$/),title=m?m[1]:it.name,note=m?m[2]:"",src=it.photo||it.img;
-    return `<div class="card${it.checked?" done":""}" data-i="${i}" role="checkbox" aria-checked="${it.checked}" tabindex="0">
+    return `<div class="card${it.checked?" done":""}" data-i="${i}" role="button" aria-label="${esc(title)} 크게 보기" tabindex="0">
       ${src?`<img class="thumb" src="${esc(src)}" alt="" loading="lazy">`:`<div class="ph"><span class="ms">redeem</span></div>`}
-      <span class="check"><span class="ms">check</span></span>
+      <button class="check" data-check="${i}" role="checkbox" aria-checked="${it.checked}" aria-label="${esc(title)} 샀어요"><span class="ms">check</span></button>
       <button class="more" data-edit="${i}" aria-label="${esc(title)} 수정"><span class="ms">edit</span></button>
       <div class="name">${esc(title)}${note?`<small>${esc(note)}</small>`:""}</div></div>`}).join("");
 }
 const grid=document.getElementById("grid");
 grid.addEventListener("click",e=>{
   const ed=e.target.closest("[data-edit]");if(ed){openDlg(+ed.dataset.edit);return}
-  const c=e.target.closest(".card");if(c){const it=data[+c.dataset.i];it.checked=!it.checked;save()}
+  const ck=e.target.closest("[data-check]");if(ck){const it=data[+ck.dataset.check];it.checked=!it.checked;save();return}
+  const c=e.target.closest(".card");if(c)openView(+c.dataset.i);
 });
 grid.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&e.target.classList.contains("card")){e.preventDefault();e.target.click()}});
+
+// Large view: photo + Korean / English / Japanese names
+const view=document.getElementById("view");let viewing=-1;
+const namesOf=it=>[it.en||NAMES[it.name]?.[0]||"",it.ja||NAMES[it.name]?.[1]||""];
+function openView(i){
+  viewing=i;const it=data[i],src=it.photo||it.img,m=it.name.match(/^(.*?)\s*\((.+)\)$/),[en,ja]=namesOf(it);
+  document.getElementById("viewImg").innerHTML=src?`<img src="${esc(src)}" alt="">`:`<div class="ph"><span class="ms">redeem</span></div>`;
+  document.getElementById("viewKo").innerHTML=m?`${esc(m[1])}<small>${esc(m[2])}</small>`:esc(it.name);
+  document.getElementById("viewEn").textContent=en||"—";document.getElementById("viewJa").textContent=ja||"—";
+  document.getElementById("viewCheck").textContent=it.checked?"체크 해제":"샀어요";
+  if(!view.open)view.showModal();
+}
+document.getElementById("viewClose").onclick=()=>view.close();
+view.addEventListener("click",e=>{if(e.target===view)view.close()});// tap backdrop to close
+document.getElementById("viewCheck").onclick=()=>{const it=data[viewing];it.checked=!it.checked;save();view.close()};
+document.getElementById("viewEdit").onclick=()=>{view.close();openDlg(viewing)};
 
 // Add / edit dialog
 const dlg=document.getElementById("dlg"),form=document.getElementById("form"),pick=document.getElementById("pick"),fileIn=form.elements.photo;
@@ -133,7 +177,7 @@ function openDlg(i=-1){
   editing=i;const it=data[i];form.reset();pending="";
   document.getElementById("dlgTitle").textContent=it?"기념품 수정":"기념품 추가";
   document.getElementById("delBtn").hidden=!it;
-  form.elements.name.value=it?it.name:"";showPreview(it?(it.photo||it.img):"");
+  form.elements.name.value=it?it.name:"";[form.elements.en.value,form.elements.ja.value]=it?namesOf(it):["",""];showPreview(it?(it.photo||it.img):"");
   dlg.showModal();if(!it)form.elements.name.focus();
 }
 // Phone photos are several MB; shrink to 480px long side JPEG so dozens fit in localStorage.
@@ -144,8 +188,9 @@ fileIn.addEventListener("change",async()=>{const f=fileIn.files[0];if(!f)return;
   try{pending=await downscale(f);showPreview(pending)}catch(e){toast("이 사진은 열 수 없어요. 다른 사진을 골라주세요.")}btn.disabled=false});
 form.addEventListener("submit",e=>{
   const name=form.elements.name.value.trim();if(!name){e.preventDefault();return}
-  if(editing>=0){const it=data[editing];if(it.name!==name){it.name=name;if(!it.photo&&!it.img)Object.assign(it,{img:withImg({name}).img})}if(pending)it.photo=pending;toast("수정했어요.")}
-  else{data.unshift({...withImg({name}),photo:pending});toast("기념품을 추가했어요.")}
+  const en=form.elements.en.value.trim(),ja=form.elements.ja.value.trim();
+  if(editing>=0){const it=data[editing];Object.assign(it,{en,ja});if(it.name!==name){it.name=name;if(!it.photo&&!it.img)Object.assign(it,{img:withImg({name}).img})}if(pending)it.photo=pending;toast("수정했어요.")}
+  else{data.unshift({...withImg({name}),en,ja,photo:pending});toast("기념품을 추가했어요.")}
   save();
 });
 document.getElementById("cancelBtn").onclick=()=>dlg.close();
