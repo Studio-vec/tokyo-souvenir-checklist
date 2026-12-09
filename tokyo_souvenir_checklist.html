@@ -64,7 +64,7 @@ footer a{color:inherit}
 </header>
 <main>
   <div class="grid" id="grid"></div>
-  <footer>상품 사진은 임시 이미지예요 · <a href="images/CREDITS.md">출처</a></footer>
+  <footer>상품 사진은 임시 이미지예요 · <a href="https://github.com/Studio-vec/tokyo-souvenir-checklist/blob/main/images/CREDITS.md">출처</a></footer>
 </main>
 <button class="fab" id="addBtn"><span class="ms">add_a_photo</span>기념품 추가</button>
 
@@ -88,14 +88,14 @@ footer a{color:inherit}
 <script>
 const KEY="tokyoSouvenirChecklist.v11", OLD="tokyoSouvenirChecklist.v10";
 // Shipped thumbnails, matched by item name so old saved lists pick them up too.
-const IMG={"포켓몬·닌텐도 굿즈 (파르코 6층 · 작은 것만)":"pokemon","가챠 (#C-pla · 100엔 동전)":"gacha","동전파스":"coinpas","샤론파스":"salonpas","생리대":"pad","후리가케":"furikake","일본 카레":"curry","컵라면":"cupramen","미니 푸딩":"pudding","말린 가리비":"scallop","아네스트 그대로 먹는 김컵":"noricup","메타실":"metasil","엉덩이비누":"peachsoap","란도린 섬유탈취제":"laundrin","가루 폼클렌저":"powderwash","일본 홈런볼 비슷한 과자":"choux","기타 돈키호테 한정 과자":"donki","일본 문구류 (이토야)":"itoya","펜 (이토야)":"pen","노트 (이토야)":"note","치이카와 초코사푸 (캐릭터 스트리트)":"chiikawasap","치이카와 동전지갑 (치이카와랜드)":"chiikawawallet","도쿄역 한정 과자 · 선물용 디저트":"tokyobanana","초콜릿 바 (댄델리온 초콜릿)":"dandelion","노트·펜·편지지 (카키모리 · 마음에 들면)":"kakimori","오쿠치 레몬 (나리타공항)":"lemon","빠뜨린 기념품 (아메요코 · 공항)":"missed"};
+const IMG={"실바니안 가챠, 미니 만화책 가챠":"sylvanian","동전파스":"coinpas","샤론파스":"salonpas","로리에 생리대":"laurier","치이카와 후리가케":"chiikawafurikake","일본 카레":"curry","컵라면":"cupramen","미니 푸칭 푸딩 (커스터드·쇼콜라·녹차)":"pudding","말린 가리비":"scallop","아네스트 그대로 먹는 김컵":"noricup","문구코너 메탈 펜슬":"metasil","엉덩이비누":"peachsoap","란도린 섬유탈취제":"laundrin","초코슈 (홈런볼 · 세븐일레븐)":"choux","조네즈 JONET 간장계란밥 소스, 명란계란밥 소스":"jonet","오쿠치 레몬 (가글)":"lemon","치이카와 초코사푸":"chiikawasap","Meltykiss (초콜렛)":"meltykiss","아식스 270, 230":"asics"};
 const uid=()=>Math.random().toString(36).slice(2,10);
 const withImg=it=>({id:it.id||uid(),name:it.name,checked:!!it.checked,photo:it.photo||"",img:it.img||(IMG[it.name]?`images/${IMG[it.name]}.webp`:"")});
 function load(){
   try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v}catch(e){}
-  // Migrate the old by-day list (v10) into one flat list, keeping checks and user-added items. v10 is left as a backup.
-  try{const old=JSON.parse(localStorage.getItem(OLD));if(Array.isArray(old))return old.flatMap(d=>d.items||[]).map(withImg)}catch(e){}
-  return Object.keys(IMG).map(name=>withImg({name}));
+  // Start from the final list; keep checks for names that survived from the old by-day list (v10, left as a backup).
+  let checked=new Set();try{checked=new Set(JSON.parse(localStorage.getItem(OLD)).flatMap(d=>d.items||[]).filter(i=>i.checked).map(i=>i.name))}catch(e){}
+  return Object.keys(IMG).map(name=>withImg({name,checked:checked.has(name)}));
 }
 let data=load();
 function save(){
