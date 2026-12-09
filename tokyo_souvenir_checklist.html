@@ -44,6 +44,7 @@ main{max-width:720px;margin:0 auto}
 #view dt{color:var(--muted);font-size:12px;padding-top:3px}
 #view dd{margin:0;overflow-wrap:anywhere}
 #view dd[lang=ja]{font-size:20px;font-weight:500}
+#view dd#viewDesc{white-space:pre-line}
 #view .actions{padding:0 16px 16px}
 .fab{position:fixed;right:16px;bottom:16px;z-index:6;height:56px;padding:0 20px 0 16px;border:0;border-radius:16px;background:var(--primary-c);color:var(--on-primary-c);font:500 14px/1 inherit;font-family:inherit;display:flex;align-items:center;gap:10px;box-shadow:var(--e3);cursor:pointer}
 dialog{border:0;border-radius:28px;padding:24px;width:min(92vw,400px);box-shadow:var(--e3);background:var(--surface);color:var(--on)}
@@ -100,7 +101,7 @@ footer a{color:inherit}
   <div id="viewImg"></div>
   <div class="info">
     <p class="ko" id="viewKo"></p>
-    <dl><dt>EN</dt><dd id="viewEn" lang="en"></dd><dt>日本語</dt><dd id="viewJa" lang="ja"></dd></dl>
+    <dl><dt>EN</dt><dd id="viewEn" lang="en"></dd><dt>日本語</dt><dd id="viewJa" lang="ja"></dd><dt id="viewDescT">메모</dt><dd id="viewDesc"></dd></dl>
   </div>
   <div class="actions">
     <button type="button" class="btn danger" id="viewEdit" style="color:var(--primary)">수정</button>
@@ -116,6 +117,8 @@ const KEY="tokyoSouvenirChecklist.v11", OLD="tokyoSouvenirChecklist.v10";
 const IMG={"실바니안 가챠, 미니 만화책 가챠":"sylvanian","동전파스":"coinpas","샤론파스":"salonpas","로리에 생리대":"laurier","치이카와 후리가케":"chiikawafurikake","일본 카레":"curry","컵라면":"cupramen","미니 푸칭 푸딩 (커스터드·쇼콜라·녹차)":"pudding","말린 가리비":"scallop","아네스트 그대로 먹는 김컵":"noricup","문구코너 메탈 펜슬":"metasil","엉덩이비누":"peachsoap","란도린 섬유탈취제":"laundrin","초코슈 (홈런볼 · 세븐일레븐)":"choux","조네즈 JONET 간장계란밥 소스, 명란계란밥 소스":"jonet","오쿠치 레몬 (가글)":"lemon","치이카와 초코사푸":"chiikawasap","Meltykiss (초콜렛)":"meltykiss","아식스 270, 230":"asics"};
 // [English, 日本語] names to show shop staff, keyed by the Korean name.
 const NAMES={"실바니안 가챠, 미니 만화책 가챠":["Sylvanian Families gacha, mini manga gacha","シルバニアファミリー ガチャ、ミニコミック ガチャ"],"동전파스":["Roihi-Tsuboko coin patches","ロイヒつぼ膏"],"샤론파스":["Salonpas pain relief patches","サロンパス"],"로리에 생리대":["Laurier sanitary pads","ロリエ ナプキン"],"치이카와 후리가케":["Chiikawa furikake (rice seasoning)","ちいかわ ふりかけ"],"일본 카레":["Japanese curry roux (Vermont Curry)","カレールー（バーモントカレー）"],"컵라면":["Cup Noodle","カップヌードル"],"미니 푸칭 푸딩 (커스터드·쇼콜라·녹차)":["Mini Pucchin Pudding (custard, chocolat, matcha)","ちょこっとプッチンプリン（カスタード・ショコラ・抹茶）"],"말린 가리비":["Dried scallops","干し貝柱（ほたて）"],"아네스트 그대로 먹는 김컵":["Edible nori cups","そのまま食べられるのりカップ"],"문구코너 메탈 펜슬":["Metacil metal pencil","メタシル（メタルペンシル）"],"엉덩이비누":["Pelican hip care soap","恋するおしり ヒップケアソープ"],"란도린 섬유탈취제":["Laundrin fabric mist","ランドリン ファブリックミスト"],"초코슈 (홈런볼 · 세븐일레븐)":["Choco choux puffs (7-Eleven)","チョコシュー（セブン-イレブン）"],"조네즈 JONET 간장계란밥 소스, 명란계란밥 소스":["Jonetsu egg-rice soy sauce, mentaiko egg-rice sauce","情熱価格 たまごかけごはん醤油・明太子たまごかけごはんのたれ"],"오쿠치 레몬 (가글)":["Okuchi Lemon mouthwash","おくちレモン"],"치이카와 초코사푸":["Chiikawa Choco Sap","ちいかわ チョコサプ"],"Meltykiss (초콜렛)":["Meiji Meltykiss chocolate","メルティーキッス"],"아식스 270, 230":["ASICS sneakers (270 mm, 230 mm)","アシックス スニーカー（27.0cm・23.0cm）"]};
+// Notes shown in the large view, keyed by the Korean name.
+const DESC={"아식스 270, 230":"젤 1130 / 129,000원\n젤 님버스 10.1 / 189,000원\n조그 100S / 99,000원\n젤 카야노 14 / 189,000원"};
 const uid=()=>Math.random().toString(36).slice(2,10);
 const withImg=it=>({id:it.id||uid(),name:it.name,checked:!!it.checked,photo:it.photo||"",img:it.img||(IMG[it.name]?`images/${IMG[it.name]}.webp`:"")});
 function load(){
@@ -161,6 +164,7 @@ function openView(i){
   document.getElementById("viewImg").innerHTML=src?`<img src="${esc(src)}" alt="">`:`<div class="ph"><span class="ms">redeem</span></div>`;
   document.getElementById("viewKo").innerHTML=m?`${esc(m[1])}<small>${esc(m[2])}</small>`:esc(it.name);
   document.getElementById("viewEn").textContent=en||"—";document.getElementById("viewJa").textContent=ja||"—";
+  const d=DESC[it.name]||"";document.getElementById("viewDesc").textContent=d;document.getElementById("viewDesc").hidden=document.getElementById("viewDescT").hidden=!d;
   document.getElementById("viewCheck").textContent=it.checked?"체크 해제":"샀어요";
   if(!view.open)view.showModal();
 }
