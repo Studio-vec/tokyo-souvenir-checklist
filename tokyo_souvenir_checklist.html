@@ -3,174 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f5f0">
+<meta name="theme-color" content="#f8f9fa">
 <title>도쿄 여행 기념품 체크리스트</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
 <style>
-:root{--bg:#f7f5f0;--card:#fff;--ink:#292820;--muted:#858276;--line:#e9e5dc;--accent:#e9cf36;--accent-dark:#8b7410;--green:#477b5a;--shadow:0 8px 28px #332b1010}
-*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif}
-.wrap{max-width:920px;margin:0 auto;padding:34px 20px 70px}
-header{margin-bottom:24px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:700}
-h1{font-size:clamp(26px,5vw,38px);letter-spacing:-.05em;margin:8px 0 7px}.sub{color:var(--muted);font-size:14px;margin:0}
- .summary{background:#f4f2ec;color:var(--ink);border-radius:0;padding:13px 12px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);margin:14px 0;box-shadow:none}
-.count{font-size:28px;font-weight:800;white-space:nowrap}.count small{font-size:12px;color:var(--muted);font-weight:500}
-.progress{height:8px;background:#555348;border-radius:99px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}
-.summary-main{flex:1;min-width:0}.summary-label{font-size:12px;color:var(--muted)}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:650}
-button:hover{border-color:#c8b75b;background:#fffdf2}.primary{background:var(--accent);border-color:var(--accent);color:#282511}.primary:hover{background:#f0d94f}
-.day{background:#fff;border:0;border-top:1px solid var(--line);border-radius:0;margin:0;overflow:visible;box-shadow:none}
-.day-head{display:flex;align-items:center;gap:10px;padding:15px 2px;border-bottom:1px solid var(--line)}
-.day-number{width:32px;height:32px;border-radius:7px;background:#f5efcf;display:grid;place-items:center;font-weight:800;color:var(--accent-dark);font-size:11px;flex:none}
-.day-title{flex:1;min-width:0}.day-title strong{display:block;font-size:16px}.day-title span{font-size:12px;color:var(--muted)}
-.day-actions{display:flex;gap:5px}.day-actions button{padding:7px 9px}
-.items{padding:2px 0 8px;min-height:20px}
-.item{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #f0eee9;min-height:48px}
-.item:last-child{border-bottom:0}.item.dragging{opacity:.35}.item.over{outline:2px dashed #d4bd31;outline-offset:-3px;border-radius:8px}
-.check{width:19px;height:19px;accent-color:#6b8f5e;flex:none;cursor:pointer}
-.item-text{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}.item.done .item-text{text-decoration:line-through;color:#aaa69a}
-.item-tools{display:flex;gap:4px;opacity:.75}.item-tools button{padding:5px 8px;font-size:12px;min-width:30px}
-.drag{color:#aaa69a;cursor:grab;font-size:18px;padding:0 3px;user-select:none}
-.add-row{display:flex;gap:8px;padding:10px 0 16px;border-top:0}
-.add-row input,.new-day input{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0;flex:1;outline:none}
-.add-row input:focus,.new-day input:focus{border-color:#c8b75b;box-shadow:0 0 0 3px #e9cf3625}
-.empty{padding:14px 5px;color:var(--muted);font-size:13px}
-.new-day{display:flex;gap:8px;margin-top:16px;background:#f5f4f0;padding:10px;border-radius:6px}
-.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:18px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#292820;color:white;padding:10px 15px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
-@media(max-width:560px){
-.wrap{padding:20px 16px 40px}
-header{margin-bottom:12px}
-h1{font-size:26px;line-height:1.25;margin:7px 0}
-.sub{font-size:12px;line-height:1.4}
-.summary{padding:12px 2px;margin:12px 0}
-.count{font-size:23px}
-.summary-label{font-size:12px}
-.toolbar{margin:12px 0}
-.toolbar button{min-height:42px;padding:9px 12px;font-size:13px}
-.day-head{padding:14px 2px}
-.day-title strong{font-size:15px;line-height:1.4}
-.day-title span{font-size:12px}
-.item{gap:10px;padding:12px 2px;min-height:52px}
-.check{width:22px;height:22px}
-.item-text{font-size:15px;line-height:1.45}
-.item-tools{opacity:1}
-.item-tools button{min-width:36px;min-height:36px;padding:6px;font-size:16px}
-.drag{font-size:18px}
-.add-row{padding:10px 0 14px}
-.add-row input,.new-day input{font-size:15px;padding:12px 10px}
-.add-row button,.new-day button{min-height:44px;padding:10px 13px}
-.new-day{padding:10px;border-radius:6px}
-}
-.item.move-source{background:#fff8cf;border-radius:9px;outline:2px solid #d6bd32}
-.day.drop-target{outline:2px dashed #c8ad24;outline-offset:3px}
-body.move-mode{cursor:crosshair}
-.move-hint{display:none;background:#fff5bd;color:#5c4b08;border:1px solid #eadb83;border-radius:11px;padding:11px 13px;font-size:13px;line-height:1.5;margin:10px 0}
-.move-hint.show{display:block}
-@media(hover:none){.item{touch-action:pan-y}.drag{display:inline-block}}
+:root{--bg:#f8f9fa;--surface:#fff;--on:#1f1f1f;--muted:#5f6368;--line:#dadce0;--primary:#1a73e8;--primary-c:#d3e3fd;--on-primary-c:#041e49;--ok:#188038;--e1:0 1px 2px #3c40434d,0 1px 3px 1px #3c404326;--e3:0 4px 8px 3px #3c404326,0 1px 3px #3c40434d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--on);font-family:Roboto,"Noto Sans KR",system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;display:inline-block;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";user-select:none}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 10px}
+.bar h1{font-size:22px;font-weight:500;margin:0;letter-spacing:-.01em}
+.bar .sub{font-size:13px;color:var(--muted);margin-top:2px}
+.progress{height:4px;background:var(--primary-c);border-radius:2px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;width:0;background:var(--primary);transition:width .25s}
+main{max-width:720px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 16px 96px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{position:relative;background:var(--surface);border-radius:12px;box-shadow:var(--e1);overflow:hidden;cursor:pointer;transition:box-shadow .2s}
+.card:hover{box-shadow:var(--e3)}
+.card:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.thumb{aspect-ratio:1;width:100%;display:block;object-fit:cover;background:#f1f3f4}
+.ph{aspect-ratio:1;display:grid;place-items:center;background:var(--primary-c);color:var(--on-primary-c)}
+.ph .ms{font-size:48px}
+.name{padding:10px 12px 12px;font-size:14px;line-height:1.35;font-weight:500;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.name small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.check{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;background:#ffffffe6;display:grid;place-items:center;color:var(--muted);box-shadow:var(--e1)}
+.card.done .check{background:var(--ok);color:#fff}
+.card.done .check .ms{font-variation-settings:"FILL" 1}
+.card.done .thumb,.card.done .ph{opacity:.45;filter:grayscale(.6)}
+.card.done .name{color:var(--muted);text-decoration:line-through}
+.more{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--on)}
+.more span{background:#ffffffe6;border-radius:50%;padding:4px;font-size:20px;box-shadow:var(--e1)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:6;height:56px;padding:0 20px 0 16px;border:0;border-radius:16px;background:var(--primary-c);color:var(--on-primary-c);font:500 14px/1 inherit;font-family:inherit;display:flex;align-items:center;gap:10px;box-shadow:var(--e3);cursor:pointer}
+dialog{border:0;border-radius:28px;padding:24px;width:min(92vw,400px);box-shadow:var(--e3);background:var(--surface);color:var(--on)}
+dialog::backdrop{background:#0006}
+dialog h2{font-size:22px;font-weight:400;margin:0 0 16px}
+.field{display:block;position:relative;margin-bottom:16px}
+.field input{width:100%;font:inherit;font-size:16px;padding:14px 14px;border:1px solid #747775;border-radius:4px;outline:none;background:transparent;color:inherit}
+.field input:focus{border:2px solid var(--primary);padding:13px}
+.field span{position:absolute;left:10px;top:-8px;background:var(--surface);padding:0 4px;font-size:12px;color:var(--muted)}
+.pick{display:grid;place-items:center;aspect-ratio:4/3;border:1px dashed #747775;border-radius:12px;overflow:hidden;cursor:pointer;color:var(--muted);text-align:center;font-size:14px;background:#f8f9fa}
+.pick img{width:100%;height:100%;object-fit:cover}
+.pick .ms{font-size:36px;display:block;margin:0 auto 6px}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.btn{font:500 14px/1 inherit;font-family:inherit;height:40px;padding:0 16px;border-radius:20px;border:0;background:transparent;color:var(--primary);cursor:pointer}
+.btn.filled{background:var(--primary);color:#fff;padding:0 24px}
+.btn.danger{color:#b3261e;margin-right:auto}
+.btn:disabled{opacity:.5}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#303030;color:#f2f2f2;padding:14px 16px;border-radius:4px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;max-width:90vw}
+.toast.show{opacity:1}
+footer{padding:0 16px 100px;font-size:11px;color:var(--muted);text-align:center}
+footer a{color:inherit}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="eyebrow">TOKYO TRIP · SOUVENIR LIST</div>
-  <h1>도쿄 여행 기념품 체크리스트</h1>
-  <p class="sub">12.11 — 12.14 · TOKYO</p>
+<header class="bar">
+  <h1>도쿄 기념품 체크리스트</h1>
+  <div class="sub" id="progressLabel"></div>
+  <div class="progress"><div id="progressBar"></div></div>
 </header>
-<section class="summary" aria-live="polite">
-  <div class="count"><span id="doneCount">0</span><small> / <span id="totalCount">0</span> 완료</small></div>
-  <div class="summary-main"><div class="summary-label" id="progressLabel">아직 체크한 항목이 없어요.</div><div class="progress"><div class="bar" id="progressBar"></div></div></div>
-</section>
-<div class="toolbar">
-  <button id="addTop" class="primary">＋ 새 항목 추가</button>
-  </div>
-<div class="move-hint" id="moveHint">이동할 날짜나 항목을 누르세요. 취소하려면 여기를 누르세요.</div>
-<main id="days"></main>
-<form class="new-day" id="newDayForm">
-  <input id="newDayName" placeholder="새 날짜 / 장소 추가 (예: 5일차 · 자유 쇼핑)" aria-label="새 날짜 이름">
-  <button class="primary" type="submit">날짜 추가</button>
-</form>
+<main>
+  <div class="grid" id="grid"></div>
+  <footer>상품 사진은 임시 이미지예요 · <a href="images/CREDITS.md">출처</a></footer>
+</main>
+<button class="fab" id="addBtn"><span class="ms">add_a_photo</span>기념품 추가</button>
 
-</div>
-<div class="toast" id="toast"></div>
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h2 id="dlgTitle">기념품 추가</h2>
+    <label class="field"><span>이름</span><input name="name" required autocomplete="off" placeholder="예: 녹차 킷캣"></label>
+    <label class="pick" id="pick">
+      <div id="pickEmpty"><span class="ms">add_a_photo</span>사진 선택 또는 촬영</div>
+      <input type="file" name="photo" accept="image/*" hidden>
+    </label>
+    <div class="actions">
+      <button type="button" class="btn danger" id="delBtn" hidden>삭제</button>
+      <button type="button" class="btn" id="cancelBtn">취소</button>
+      <button type="submit" class="btn filled" id="saveBtn">저장</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-const initial = [
- {id:uid(),name:"1일차 · 12/11 금요일",place:"시부야 → 메가 돈키호테 시부야 본점 (면세 카운터에서 한 번에)",items:["포켓몬·닌텐도 굿즈 (파르코 6층 · 작은 것만)","가챠 (#C-pla · 100엔 동전)","동전파스","샤론파스","생리대","후리가케","일본 카레","컵라면","미니 푸딩","말린 가리비","아네스트 그대로 먹는 김컵","메타실","엉덩이비누","란도린 섬유탈취제","가루 폼클렌저","일본 홈런볼 비슷한 과자","기타 돈키호테 한정 과자"]},
- {id:uid(),name:"2일차 · 12/12 토요일",place:"도요스 → 긴자 → 도쿄역",items:["일본 문구류 (이토야)","펜 (이토야)","노트 (이토야)","치이카와 초코사푸 (캐릭터 스트리트)","치이카와 동전지갑 (치이카와랜드)","도쿄역 한정 과자 · 선물용 디저트"]},
- {id:uid(),name:"3일차 · 12/13 일요일",place:"아사쿠사 → 미즈마치 → 구라마에",items:["초콜릿 바 (댄델리온 초콜릿)","노트·펜·편지지 (카키모리 · 마음에 들면)"]},
- {id:uid(),name:"4일차 · 12/14 월요일",place:"우에노 → 네즈 → 아메요코 → 나리타공항",items:["오쿠치 레몬 (나리타공항)","빠뜨린 기념품 (아메요코 · 공항)"]}
-];
-initial.forEach(d=>d.items=d.items.map(name=>({name,checked:false})));
-function uid(){return Math.random().toString(36).slice(2,10)}
-let data;
-try{data=JSON.parse(localStorage.getItem("tokyoSouvenirChecklist.v10"))||initial}catch(e){data=initial}
-function save(){try{localStorage.setItem("tokyoSouvenirChecklist.v10",JSON.stringify(data))}catch(e){toast("이 브라우저에서는 저장되지 않아요.")}render()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function toast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1500)}
-function render(){
- const root=document.getElementById("days");root.innerHTML="";
- let all=data.flatMap(d=>d.items),done=all.filter(i=>i.checked).length;
- document.getElementById("doneCount").textContent=done;document.getElementById("totalCount").textContent=all.length;
- document.getElementById("progressBar").style.width=(all.length?done/all.length*100:0)+"%";
- document.getElementById("progressLabel").textContent=all.length?(done===all.length?"모든 쇼핑을 완료했어요!":`전체 ${all.length}개 중 ${done}개 완료 · ${Math.round(done/all.length*100)}%`):"항목을 추가해보세요.";
- data.forEach((day,di)=>{
-  const section=document.createElement("section");section.className="day";
-  section.innerHTML=`<div class="day-head"><div class="day-number">DAY ${di+1}</div><div class="day-title"><strong>${esc(day.name)}</strong><span>${esc(day.place||"쇼핑 장소 미정")} · ${day.items.filter(x=>x.checked).length}/${day.items.length} 완료</span></div><div class="day-actions"><button title="날짜 이름 수정" data-dayedit="${di}">수정</button><button title="날짜 삭제" data-daydel="${di}">삭제</button></div></div><div class="items" data-list="${di}"></div><form class="add-row" data-add="${di}"><input name="item" placeholder="이 날짜에 살 물건 추가..." aria-label="항목 추가"><button class="primary" type="submit">추가</button></form>`;
-  const list=section.querySelector(".items");
-  section.querySelector(".day-head").addEventListener("click",()=>{if(movingItem)dropOnDay(di)});
-  section.addEventListener("click",e=>{if(movingItem && (e.target===list || e.target.classList.contains("empty")))dropOnDay(di)});
-  if(movingItem) section.classList.add("drop-target");
-  if(!day.items.length)list.innerHTML='<div class="empty">아직 항목이 없어요. 아래에서 추가해보세요.</div>';
-  day.items.forEach((item,ii)=>{
-   const row=document.createElement("div");row.className="item"+(item.checked?" done":"");row.draggable=true;row.dataset.di=di;row.dataset.ii=ii;
-   row.innerHTML=`<span class="drag" title="드래그해서 순서 변경">⠿</span><input class="check" type="checkbox" ${item.checked?"checked":""} aria-label="${esc(item.name)} 완료"><span class="item-text">${esc(item.name)}</span><div class="item-tools"><button title="이름 수정" aria-label="이름 수정" data-edit="${di},${ii}">✎</button><button title="삭제" aria-label="삭제" data-del="${di},${ii}">×</button></div>`;
-   row.querySelector(".check").addEventListener("change",e=>{item.checked=e.target.checked;save()});
-   let holdTimer=null, holdTriggered=false;
-   row.addEventListener("pointerdown",e=>{
-    if(e.target.closest("button,input"))return;
-    holdTriggered=false;
-    holdTimer=setTimeout(()=>{holdTriggered=true;startMove(di,ii);},520);
-   });
-   ["pointerup","pointercancel","pointerleave"].forEach(evt=>row.addEventListener(evt,()=>{if(holdTimer)clearTimeout(holdTimer);holdTimer=null;}));
-   row.addEventListener("click",e=>{
-    if(holdTriggered){e.preventDefault();e.stopPropagation();holdTriggered=false;return;}
-    if(movingItem && !(e.target.closest("button")||e.target.closest("input"))){e.preventDefault();dropOnItem(di,ii);}
-   });
-   row.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",`${di},${ii}`);e.dataTransfer.effectAllowed="move";row.classList.add("dragging")});
-   row.addEventListener("dragend",()=>row.classList.remove("dragging"));
-   row.addEventListener("dragover",e=>{e.preventDefault();row.classList.add("over")});
-   row.addEventListener("dragleave",()=>row.classList.remove("over"));
-   row.addEventListener("drop",e=>{e.preventDefault();row.classList.remove("over");let [fromD,fromI]=e.dataTransfer.getData("text/plain").split(",").map(Number);moveItem(fromD,fromI,di,ii)});
-   list.appendChild(row);
-  });
-  list.addEventListener("dragover",e=>e.preventDefault());
-  list.addEventListener("drop",e=>{if(e.target===list){e.preventDefault();let [fd,fi]=e.dataTransfer.getData("text/plain").split(",").map(Number);moveItem(fd,fi,di,day.items.length)}});
-  root.appendChild(section);
- });
+const KEY="tokyoSouvenirChecklist.v11", OLD="tokyoSouvenirChecklist.v10";
+// Shipped thumbnails, matched by item name so old saved lists pick them up too.
+const IMG={"포켓몬·닌텐도 굿즈 (파르코 6층 · 작은 것만)":"pokemon","가챠 (#C-pla · 100엔 동전)":"gacha","동전파스":"coinpas","샤론파스":"salonpas","생리대":"pad","후리가케":"furikake","일본 카레":"curry","컵라면":"cupramen","미니 푸딩":"pudding","말린 가리비":"scallop","아네스트 그대로 먹는 김컵":"noricup","메타실":"metasil","엉덩이비누":"peachsoap","란도린 섬유탈취제":"laundrin","가루 폼클렌저":"powderwash","일본 홈런볼 비슷한 과자":"choux","기타 돈키호테 한정 과자":"donki","일본 문구류 (이토야)":"itoya","펜 (이토야)":"pen","노트 (이토야)":"note","치이카와 초코사푸 (캐릭터 스트리트)":"chiikawasap","치이카와 동전지갑 (치이카와랜드)":"chiikawawallet","도쿄역 한정 과자 · 선물용 디저트":"tokyobanana","초콜릿 바 (댄델리온 초콜릿)":"dandelion","노트·펜·편지지 (카키모리 · 마음에 들면)":"kakimori","오쿠치 레몬 (나리타공항)":"lemon","빠뜨린 기념품 (아메요코 · 공항)":"missed"};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const withImg=it=>({id:it.id||uid(),name:it.name,checked:!!it.checked,photo:it.photo||"",img:it.img||(IMG[it.name]?`images/${IMG[it.name]}.webp`:"")});
+function load(){
+  try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v}catch(e){}
+  // Migrate the old by-day list (v10) into one flat list, keeping checks and user-added items. v10 is left as a backup.
+  try{const old=JSON.parse(localStorage.getItem(OLD));if(Array.isArray(old))return old.flatMap(d=>d.items||[]).map(withImg)}catch(e){}
+  return Object.keys(IMG).map(name=>withImg({name}));
 }
-let movingItem=null;
-function startMove(d,i){movingItem={d,i};document.body.classList.add("move-mode");document.getElementById("moveHint").classList.add("show");toast("이동 모드: 놓을 날짜나 항목을 누르세요.");renderMoveState()}
-function renderMoveState(){document.querySelectorAll(".day").forEach(el=>el.classList.add("drop-target"));document.querySelectorAll(".item").forEach((el)=>{if(+el.dataset.di===movingItem?.d&&+el.dataset.ii===movingItem?.i)el.classList.add("move-source")})}
-function cancelMove(){movingItem=null;document.body.classList.remove("move-mode");document.getElementById("moveHint").classList.remove("show");render()}
-function dropOnDay(td){if(!movingItem)return;let {d,i}=movingItem;movingItem=null;document.body.classList.remove("move-mode");document.getElementById("moveHint").classList.remove("show");moveItem(d,i,td,data[td].items.length)}
-function dropOnItem(td,ti){if(!movingItem)return;let {d,i}=movingItem;if(d===td&&i===ti){cancelMove();return}movingItem=null;document.body.classList.remove("move-mode");document.getElementById("moveHint").classList.remove("show");moveItem(d,i,td,ti)}
-function moveItem(fd,fi,td,ti){if(!data[fd]?.items[fi]||!data[td])return;let [item]=data[fd].items.splice(fi,1);if(fd===td&&fi<ti)ti--;data[td].items.splice(Math.max(0,Math.min(ti,data[td].items.length)),0,item);save();toast("항목을 이동했어요.")}
-document.addEventListener("click",e=>{
- let b=e.target.closest("button");if(!b)return;
- for(let attr of ["data-edit","data-del"]){if(b.hasAttribute(attr)){let [d,i]=b.getAttribute(attr).split(",").map(Number),items=data[d].items,item=items[i];
- if(attr==="data-up"&&i>0)[items[i-1],items[i]]=[items[i],items[i-1]];
- if(attr==="data-down"&&i<items.length-1)[items[i+1],items[i]]=[items[i],items[i+1]];
- if(attr==="data-edit"){let v=prompt("항목 이름 수정",item.name);if(v&&v.trim())item.name=v.trim()}
- if(attr==="data-del"&&confirm(`'${item.name}' 항목을 삭제할까요?`))items.splice(i,1);
- save();return}}
- if(b.hasAttribute("data-daydel")){let i=+b.dataset.daydel;if(confirm(`'${data[i].name}' 날짜와 항목을 모두 삭제할까요?`)){data.splice(i,1);save()}}
- if(b.hasAttribute("data-dayedit")){let i=+b.dataset.dayedit,d=data[i],name=prompt("날짜 제목",d.name);if(name&&name.trim())d.name=name.trim();let place=prompt("장소 / 메모",d.place||"");if(place!==null)d.place=place.trim();save()}
+let data=load();
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(data))}
+  catch(e){toast("저장 공간이 부족해 저장하지 못했어요. 사진이 있는 항목을 줄여보세요.")}
+  render();
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let toastT;function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),2200)}
+
+function render(){
+  const done=data.filter(i=>i.checked).length,n=data.length;
+  document.getElementById("progressLabel").textContent=n?(done===n?`${n}개 모두 샀어요!`:`${n}개 중 ${done}개 완료 · 12.11 — 12.14 TOKYO`):"기념품을 추가해보세요.";
+  document.getElementById("progressBar").style.width=(n?done/n*100:0)+"%";
+  document.getElementById("grid").innerHTML=data.map((it,i)=>{
+    const m=it.name.match(/^(.*?)\s*\((.+)\)$/),title=m?m[1]:it.name,note=m?m[2]:"",src=it.photo||it.img;
+    return `<div class="card${it.checked?" done":""}" data-i="${i}" role="checkbox" aria-checked="${it.checked}" tabindex="0">
+      ${src?`<img class="thumb" src="${esc(src)}" alt="" loading="lazy">`:`<div class="ph"><span class="ms">redeem</span></div>`}
+      <span class="check"><span class="ms">check</span></span>
+      <button class="more" data-edit="${i}" aria-label="${esc(title)} 수정"><span class="ms">edit</span></button>
+      <div class="name">${esc(title)}${note?`<small>${esc(note)}</small>`:""}</div></div>`}).join("");
+}
+const grid=document.getElementById("grid");
+grid.addEventListener("click",e=>{
+  const ed=e.target.closest("[data-edit]");if(ed){openDlg(+ed.dataset.edit);return}
+  const c=e.target.closest(".card");if(c){const it=data[+c.dataset.i];it.checked=!it.checked;save()}
 });
-document.addEventListener("submit",e=>{
- if(e.target.matches("[data-add]")){e.preventDefault();let d=+e.target.dataset.add,input=e.target.elements.item,v=input.value.trim();if(v){data[d].items.push({name:v,checked:false});save();toast("항목을 추가했어요.")}}
+grid.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&e.target.classList.contains("card")){e.preventDefault();e.target.click()}});
+
+// Add / edit dialog
+const dlg=document.getElementById("dlg"),form=document.getElementById("form"),pick=document.getElementById("pick"),fileIn=form.elements.photo;
+let editing=-1,pending="";// pending: downscaled dataURL for the chosen photo
+function showPreview(src){pick.querySelector("img")?.remove();if(src){const im=new Image();im.src=src;im.alt="";pick.prepend(im)}document.getElementById("pickEmpty").hidden=!!src}
+function openDlg(i=-1){
+  editing=i;const it=data[i];form.reset();pending="";
+  document.getElementById("dlgTitle").textContent=it?"기념품 수정":"기념품 추가";
+  document.getElementById("delBtn").hidden=!it;
+  form.elements.name.value=it?it.name:"";showPreview(it?(it.photo||it.img):"");
+  dlg.showModal();if(!it)form.elements.name.focus();
+}
+// Phone photos are several MB; shrink to 480px long side JPEG so dozens fit in localStorage.
+function downscale(file,max=480){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",.7))};
+  im.onerror=()=>{URL.revokeObjectURL(url);rej()};im.src=url})}
+fileIn.addEventListener("change",async()=>{const f=fileIn.files[0];if(!f)return;const btn=document.getElementById("saveBtn");btn.disabled=true;
+  try{pending=await downscale(f);showPreview(pending)}catch(e){toast("이 사진은 열 수 없어요. 다른 사진을 골라주세요.")}btn.disabled=false});
+form.addEventListener("submit",e=>{
+  const name=form.elements.name.value.trim();if(!name){e.preventDefault();return}
+  if(editing>=0){const it=data[editing];if(it.name!==name){it.name=name;if(!it.photo&&!it.img)Object.assign(it,{img:withImg({name}).img})}if(pending)it.photo=pending;toast("수정했어요.")}
+  else{data.unshift({...withImg({name}),photo:pending});toast("기념품을 추가했어요.")}
+  save();
 });
-document.getElementById("newDayForm").addEventListener("submit",e=>{e.preventDefault();let input=document.getElementById("newDayName"),v=input.value.trim();if(v){data.push({id:uid(),name:v,place:"",items:[]});input.value="";save();toast("새 날짜를 추가했어요.")}});
-document.getElementById("addTop").addEventListener("click",()=>{let v=prompt("어느 날짜에 추가할까요? 날짜 번호와 항목을 입력할 수 있어요.\n예: 1, 녹차 킷캣");if(!v)return;let m=v.match(/^\s*(\d+)\s*[,，]\s*(.+)$/);if(m&&data[+m[1]-1]){data[+m[1]-1].items.push({name:m[2].trim(),checked:false});save()}else toast("예: 1, 녹차 킷캣 형식으로 입력해주세요.")});
-document.getElementById("moveHint").addEventListener("click",cancelMove);
+document.getElementById("cancelBtn").onclick=()=>dlg.close();
+document.getElementById("delBtn").onclick=()=>{const it=data[editing];if(it&&confirm(`'${it.name}' 항목을 삭제할까요?`)){data.splice(editing,1);dlg.close();save();toast("삭제했어요.")}};
+document.getElementById("addBtn").onclick=()=>openDlg();
 render();
 </script>
 </body>
